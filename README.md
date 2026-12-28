@@ -130,7 +130,7 @@ the blue end, and the landing opens the C again. It is the website's `<cra-kick 
 | The first steps' words | `WelcomeLesson.text`. Two lines are always kept for them; longer text shrinks a little, then is cut |
 | Sizes, corners, type | `WelcomeMetrics` |
 | The music, its volume | Replace `intro.m4a`; `WelcomeMusic.volume`. How long it takes to fade: `WelcomeMetrics.Time.hush` |
-| The smile's and the kick's sounds, their volume | Replace `smile.m4a`, `kick.m4a` (0.4 s of lead before the C moves: `WelcomeEffect.lead`); `WelcomeEffect.level`, -10 dB |
+| The smile's and the kick's sounds, their volume | Replace `smile-opening.m4a` (the opening), `smile.m4a` (a click on the last page's C), `kick.m4a` (0.4 s of lead before the C moves: `WelcomeEffect.lead`); `WelcomeEffect.Name.level`, -2 dB for the opening and -10 dB |
 | The wavy divider of the setup's pages | `WavyEdge` in `WelcomeParts.swift`: a 14 pt wave, 3.2 pt tall, with a 1 pt line in the accent |
 | A site's icon on the favorites page | An SVG in `resources/brand/welcome/sites`, and its host in `WelcomeSites.names` |
 | The line about Arc | `lead` of the `.browser` page in `WelcomeFlowView`, and `BrowserRow` in `WelcomeSteps` |
@@ -149,8 +149,8 @@ apart because `CLAUDE.md` keeps `<lang>.lproj` out of feature PRs. It is the onl
 - The opening plays `intro.m4a` (18 s) once, at the Mac's own volume. It fades over 2.5 s when the arrow is pressed, and
   faster on Escape or when the window closes. With Reduce Motion there is no opening, so no music, and neither sound plays.
 - The smile's sound plays with the C's wink in the opening, with a small double click as the eye shuts and opens. The kick's
-  plays with the first kick on each visit to "No account"; the kicks after it are silent. Both are 10 dB under their files'
-  level, and fade when their page is left.
+  plays with the first kick on each visit to "No account"; the kicks after it are silent. Both fade
+  when their page is left. The opening has its own mix of the smile's, louder and with that click, as it plays with the music.
 - A click on the animated C on "No account" or on "Here are the basics" plays its motion again, with its sound
   (`WelcomeReplay`). While it is moving a click does nothing. With Reduce Motion there is nothing to play.
 - Escape skips to the end of the opening. Reduce Motion skips it, stops the film, stills every loop and keeps the C a C.
@@ -195,7 +195,7 @@ To decide:
 ## Assets
 
 - No Arc code, artwork, video or music is included. Timing and layout were measured on Arc 1.124.0.
-- `intro.m4a` is the music supplied for Cra's opening, converted from a 24-bit WAV to AAC at 256 kbps. So are `smile.m4a` and `kick.m4a`.
+- `intro.m4a` is the music supplied for Cra's opening, converted from a 24-bit WAV to AAC at 256 kbps. So are the smile's and the kick's sounds.
 - Flower and lake photos: Unsplash. Van Gogh, Hokusai and Monet: The Met, public domain. The pages come from screenshots of Cra on the community site `efieli.github.io/cra-site`.
 - The site icons in `sites/` are vector redrawings of third-party logos (Gmail, Calendar, Slack, Notion, GitHub, Figma, YouTube, Spotify, Drive), used to
   show those sites. The marks belong to their owners; check that you are happy to ship them. The rest in `MiniBrowser` are drawn in code.

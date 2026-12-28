@@ -81,7 +81,7 @@ final class WelcomeWindow {
         // Loaded before the clock starts, so the two run together.
         let music = WelcomeMusic()
         self.music = music
-        let smile = WelcomeEffect(.smile)
+        let smile = WelcomeEffect(.opening)
         self.smile = smile
         model.hush = { [weak music, weak smile] in
             music?.fade(over: $0)
