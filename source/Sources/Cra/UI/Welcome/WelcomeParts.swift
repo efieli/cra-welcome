@@ -37,6 +37,8 @@ enum WelcomeMetrics {
         static let split: Double = 0.85
         /// How long after "No account" comes in the C begins its kick.
         static let kick: Double = 0.9
+        /// From a click on an animated C to its first move: enough for its sound to start with it.
+        static let replay: Double = 0.1
         static let theme: Double = 0.6
         static let tap: Double = 0.16
         /// The opening's music going quiet once the setup begins.
@@ -299,5 +301,16 @@ struct WelcomeRadio: View {
             .background(Circle().fill(.white))
             .frame(width: 18, height: 18)
             .animation(.spring(response: 0.28, dampingFraction: 0.6), value: on)
+    }
+}
+
+/// An animated C that plays again at a click. With Reduce Motion there is nothing to play, so it is only a picture.
+struct WelcomeReplay<Mark: View>: View {
+    let action: () -> Void
+    @ViewBuilder var mark: Mark
+    var body: some View {
+        Button(action: action) { mark.contentShape(Rectangle()) }
+            .buttonStyle(.plain)
+            .allowsHitTesting(!ReduceMotion.isOn)
     }
 }

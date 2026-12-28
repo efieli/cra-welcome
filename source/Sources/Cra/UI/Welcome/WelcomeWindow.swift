@@ -122,7 +122,7 @@ final class WelcomeWindow {
         pending?.cancel()
         music?.fade(over: WelcomeMetrics.Time.page)
         smile?.fade(over: WelcomeMetrics.Time.page)
-        model.kick?.fade(over: WelcomeMetrics.Time.page)
+        model.effect?.fade(over: WelcomeMetrics.Time.page)
         dropOverlay()
     }
 }

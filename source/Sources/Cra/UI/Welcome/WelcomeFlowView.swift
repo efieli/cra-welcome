@@ -18,8 +18,8 @@ final class WelcomeModel {
     let host: any WelcomeHost
     /// Called as the opening is left, or skipped, with how long its music may take to go.
     @ObservationIgnored var hush: (Double) -> Void = { _ in }
-    /// The sound of the kick on the page that shows it.
-    @ObservationIgnored private(set) var kick: WelcomeEffect?
+    /// The sound of the C on the page that shows it, last heard.
+    @ObservationIgnored private(set) var effect: WelcomeEffect?
 
     /// What is in the card's name field: the Mac account's name until another is typed.
     var typedName: String
@@ -37,18 +37,19 @@ final class WelcomeModel {
     func go(_ p: WelcomePage) {
         guard p != page else { return }
         if page == .opening { hush(WelcomeMetrics.Time.hush) }
-        if page == .hello { kick?.fade(over: WelcomeMetrics.Time.page) }
+        effect?.fade(over: WelcomeMetrics.Time.page)
         forward = p.rawValue > page.rawValue
         let time = p == .hello ? WelcomeMetrics.Time.split : WelcomeMetrics.Time.page
         withAnimation(ReduceMotion.isOn ? .linear(duration: Design.Motion.hover) : .spring(duration: time, bounce: 0.12)) { page = p }
     }
 
-    /// The kick is heard the first time on each visit; it goes on being seen, and a sound every few seconds would nag.
-    func hearKick(since arrived: Date) {
-        guard page == .hello, !ReduceMotion.isOn else { return }
-        let sound = WelcomeEffect(.kick)
-        kick = sound
-        sound.play(motionIn: WelcomeMetrics.Time.kick - Date().timeIntervalSince(arrived))
+    /// The kick is heard the first time on each visit, and when the C is clicked; it goes on being seen by itself, and a
+    /// sound every few seconds would nag.
+    func hear(_ name: WelcomeEffect.Name, motionIn seconds: Double) {
+        guard !ReduceMotion.isOn else { return }
+        let sound = WelcomeEffect(name)
+        effect = sound
+        sound.play(motionIn: seconds)
     }
 
     /// Past the import: the apps, or the theme when the import already filled them.
@@ -267,6 +268,8 @@ private struct HelloPage: View {
     let ink: WelcomeInk
     @State private var shown = false
     @State private var arrived = Date()
+    /// What the kicks are counted from: the arrival, or a click on the C.
+    @State private var kicks = Date()
     @Environment(\.welcomeFixedTime) private var fixed
     var body: some View {
         let half = WelcomeMetrics.window.width / 2, on = shown || fixed != nil
@@ -281,10 +284,12 @@ private struct HelloPage: View {
             ZStack {
                 WavyPanel(ink: ink, palette: model.palette)
                 VStack(spacing: 0) {
-                    WelcomeTicker(start: arrived, still: 0) { t in
-                        // Kicks once the page has settled, and again now and then. The accent is too dark on the dark ground.
-                        CraKickMark(t: t.truncatingRemainder(dividingBy: 5) - WelcomeMetrics.Time.kick,
-                                    color: ink.dark ? Color(hex: CraMarkShape.Segment.blue.hex) : model.palette.accent, size: 64)
+                    WelcomeReplay(action: kickAgain) {
+                        WelcomeTicker(start: kicks, still: 0) { t in
+                            // Kicks once the page has settled, and again now and then. The accent is too dark on the dark ground.
+                            CraKickMark(t: Self.kick(at: t),
+                                        color: ink.dark ? Color(hex: CraMarkShape.Segment.blue.hex) : model.palette.accent, size: 64)
+                        }
                     }
                     Text(L10n.tr("No account. Just a browser."))
                         .font(.system(size: WelcomeMetrics.TypeSize.hello, weight: .heavy)).tracking(-0.9).foregroundStyle(ink.title)
@@ -309,8 +314,19 @@ private struct HelloPage: View {
         }
         .onAppear {
             withAnimation(ReduceMotion.isOn ? nil : .spring(duration: WelcomeMetrics.Time.split, bounce: 0.1)) { shown = true }
-            if fixed == nil { model.hearKick(since: arrived) }
+            if fixed == nil { model.hear(.kick, motionIn: WelcomeMetrics.Time.kick - Date().timeIntervalSince(kicks)) }
         }
+    }
+
+    /// Seconds into the kick, `t` after `kicks`; below 0 before it.
+    private static func kick(at t: Double) -> Double { t.truncatingRemainder(dividingBy: 5) - WelcomeMetrics.Time.kick }
+
+    /// A click on the C: it kicks now, unless it already is.
+    private func kickAgain() {
+        let now = Self.kick(at: Date().timeIntervalSince(kicks)), lead = WelcomeMetrics.Time.replay
+        guard now <= 0 || now >= CraKick.length else { return }
+        kicks = Date(timeIntervalSinceNow: lead - WelcomeMetrics.Time.kick)
+        model.hear(.kick, motionIn: lead)
     }
 
     private func point(_ symbol: String, _ title: String, _ text: String) -> some View {

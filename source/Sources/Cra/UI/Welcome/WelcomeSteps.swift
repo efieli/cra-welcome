@@ -375,6 +375,19 @@ struct BasicsPage: View {
     /// The lesson a click went to, and when; they follow on from there.
     @State private var base = 0
     @State private var since = Date()
+    /// When the C began to wait for its wink: with the page, or at a click on it.
+    @State private var winks = Date()
+    /// How long after the page comes in it winks.
+    private static let wait = 0.4
+
+    /// A click on the C: it winks now, with its sound, unless it already is.
+    private func winkAgain() {
+        let now = Date().timeIntervalSince(winks) - Self.wait, lead = WelcomeMetrics.Time.replay
+        guard now >= CraWink.length else { return }
+        winks = Date(timeIntervalSinceNow: lead - Self.wait)
+        model.hear(.smile, motionIn: lead)
+    }
+
     var body: some View {
         let long = WelcomeMetrics.Time.lesson, all = WelcomeLesson.allCases
         WelcomeTicker(start: since, still: long * 0.55) { t in
@@ -382,7 +395,9 @@ struct BasicsPage: View {
             ZStack(alignment: .topLeading) {
                 model.palette.tint(dark: ink.dark).opacity(0.82)
                 VStack(alignment: .leading, spacing: 0) {
-                    CraWinkMark(t: t - 0.4, look: .colour, size: 66)
+                    WelcomeReplay(action: winkAgain) {
+                        CraWinkMark(t: t + since.timeIntervalSince(winks) - Self.wait, look: .colour, size: 66)
+                    }
                     Text(L10n.tr("You're home.\nHere are the basics."))
                         .font(.system(size: WelcomeMetrics.TypeSize.title, weight: .heavy)).tracking(-1).foregroundStyle(ink.dark ? .white : model.palette.accent)
                         .padding(.top, 20).accessibilityAddTraits(.isHeader)

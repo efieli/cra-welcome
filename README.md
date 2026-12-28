@@ -148,8 +148,11 @@ apart because `CLAUDE.md` keeps `<lang>.lproj` out of feature PRs. It is the onl
 
 - The opening plays `intro.m4a` (18 s) once, at the Mac's own volume. It fades over 2.5 s when the arrow is pressed, and
   faster on Escape or when the window closes. With Reduce Motion there is no opening, so no music, and neither sound plays.
-- The smile's sound plays with the C's wink in the opening. The kick's plays with the first kick on each visit to "No account";
-  the kicks after it are silent. Both are 10 dB under their files' level, and fade when their page is left.
+- The smile's sound plays with the C's wink in the opening, with a small double click as the eye shuts and opens. The kick's
+  plays with the first kick on each visit to "No account"; the kicks after it are silent. Both are 10 dB under their files'
+  level, and fade when their page is left.
+- A click on the animated C on "No account" or on "Here are the basics" plays its motion again, with its sound
+  (`WelcomeReplay`). While it is moving a click does nothing. With Reduce Motion there is nothing to play.
 - Escape skips to the end of the opening. Reduce Motion skips it, stops the film, stills every loop and keeps the C a C.
 - The blob is a rounded rectangle all the way and ends with the system window's own corner. The window is drawn once unseen
   before the clock starts, then fades in over the blob's last picture, so its shadow and buttons don't pop in.
