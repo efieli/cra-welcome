@@ -196,4 +196,4 @@ To decide:
 - Flower and lake photos: Unsplash. Van Gogh, Hokusai and Monet: The Met, public domain. The pages come from screenshots of Cra on the community site `efieli.github.io/cra-site`.
 - The site icons in `sites/` are vector redrawings of third-party logos (Gmail, Calendar, Slack, Notion, GitHub, Figma, YouTube, Spotify, Drive), used to
   show those sites. The marks belong to their owners; check that you are happy to ship them. The rest in `MiniBrowser` are drawn in code.
-- `source/` and the patch contain files from Cra, which is under the MIT License ([LICENSE-Cra](LICENSE-Cra)).
+- `source/` and the patch contain files from Cra, which is under the MIT License ([its license](licenses/Cra-MIT.txt)).
