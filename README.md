@@ -200,3 +200,8 @@ To decide:
 - The site icons in `sites/` are vector redrawings of third-party logos (Gmail, Calendar, Slack, Notion, GitHub, Figma, YouTube, Spotify, Drive), used to
   show those sites. The marks belong to their owners; check that you are happy to ship them. The rest in `MiniBrowser` are drawn in code.
 - `source/` and the patch contain files from Cra, which is under the MIT License ([its license](licenses/Cra-MIT.txt)).
+
+## License
+
+[MIT](LICENSE): take it, change it, use it, the music and the sounds included. The photos, the artworks, the third-party logos and
+the Cra name and mark listed above keep their own terms, and what comes from Cra keeps [Cra's MIT license](licenses/Cra-MIT.txt).
